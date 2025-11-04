@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ITI Shop | Checkout</title>
+    <meta name="description" content="Checkout with smooth dark UI, address & payment forms, and animated order summary." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .steps{display:flex;gap:8px;align-items:center;margin:8px 0 16px}
+      .step{padding:6px 10px;border:1px solid var(--stroke);border-radius:999px;background:var(--glass);color:var(--muted)}
+      .step.is-active{color:#dbe0ff;border-color:#7c3aed;background:linear-gradient(90deg,#7c3aed33,#22d3ee33)}
+      .step.is-done{color:#a7f3d0;border-color:#10b981}
+      .co-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+      .panel{border:1px solid var(--stroke);border-radius:16px;background:linear-gradient(180deg,#0b1222cc,#0b1222a0)}
+      .panel h3{margin:0 0 8px}
+      .panel__body{padding:14px;display:grid;gap:12px}
+      .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+      .field{display:grid;gap:6px}
+      .field input,.field select{border:1px solid var(--stroke);background:#0b1222;color:var(--text);border-radius:12px;padding:10px}
+      .radios{display:grid;gap:8px}
+      .radio{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--stroke);border-radius:12px;background:var(--glass)}
+      .co-summary{position:sticky;top:84px;align-self:start}
+      .items{display:grid;gap:8px}
+      .it{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--stroke);border-radius:12px;padding:8px;background:var(--glass)}
+      .it img{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--stroke)}
+      .sum{margin-top:10px;border-top:1px solid var(--stroke);padding-top:10px;display:grid;gap:8px}
+      .sum .line{display:flex;justify-content:space-between}
+      .sum .total{font-size:20px}
+      .promo{display:flex;gap:8px}
+      .promo input{flex:1;border:1px solid var(--stroke);background:#0b1222;color:var(--text);border-radius:10px;padding:10px}
+      .toast{position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,#0b1222,#111827);border:1px solid var(--stroke);color:#d1fae5;border-left:3px solid #10b981;padding:10px 12px;border-radius:12px;display:none}
+      @media (max-width:1080px){ .co-wrap{grid-template-columns:1fr} }
+    </style>
+  </head>
+  <body class="checkout-page">
+    <div class="bg-animated" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <!-- Logo defs (shared) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7c3aed"/>
+          <stop offset="50%" stop-color="#22d3ee"/>
+          <stop offset="100%" stop-color="#14f195"/>
+        </linearGradient>
+      </defs>
+      <symbol id="logo-mark" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="16" fill="none" stroke="url(#logoGrad)" stroke-width="4" stroke-linecap="round" />
+        <path d="M19 9 L24 17 L21 17 L26 26 L17 16 L20 16 Z" fill="url(#logoGrad)" />
+      </symbol>
+    </svg>
+
+    <header class="nav">
+      <div class="nav__row container">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-label="ITI Shop logo"><use href="#logo-mark"/></svg>
+          <span class="brand-text">ITI Shop</span>
+        </a>
+        <nav class="nav__links">
+          <a href="index.html#home">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="index.html#categories">Categories</a>
+          <a href="index.html#offers">Deals</a>
+          <a href="ai.html">Assistant</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="admin.html">Admin</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav__actions">
+          <div class="search">
+            <input type="text" placeholder="Search products..." aria-label="Search" />
+            <button class="btn-icon" aria-label="Search">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <button class="btn-icon" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 20s-7-4.438-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.562-7 10-7 10Z" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <a class="btn-icon" aria-label="Cart" href="cart.html">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M6 6h15l-2 9H7L6 6Z" stroke="currentColor" stroke-width="2"/><path d="M6 6 5 3H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="20" r="1.8" fill="currentColor"/><circle cx="18" cy="20" r="1.8" fill="currentColor"/></svg>
+            <span class="badge">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav class="breadcrumbs reveal"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / <span>Checkout</span></nav>
+      <div class="steps"><span class="step is-done">Cart</span><span class="step is-active">Checkout</span><span class="step">Done</span></div>
+
+      <section class="co-wrap">
+        <div class="panel reveal">
+          <div class="panel__body">
+            <h3>Contact</h3>
+            <div class="row">
+              <div class="field"><label>Email</label><input id="co-email" type="email" placeholder="you@mail.com" required></div>
+              <div class="field"><label>Phone</label><input id="co-phone" type="tel" placeholder="(+20) 123-456-7890"></div>
+            </div>
+
+            <h3>Shipping address</h3>
+            <div class="field"><label>Full name</label><input id="co-name" placeholder="Full name" required></div>
+            <div class="field"><label>Address line 1</label><input id="co-addr1" placeholder="Street, building" required></div>
+            <div class="field"><label>Address line 2 (optional)</label><input id="co-addr2" placeholder="Apartment, floor"></div>
+            <div class="row">
+              <div class="field"><label>City</label><input id="co-city" placeholder="City" required></div>
+              <div class="field"><label>Country</label>
+                <select id="co-country"><option>Egypt</option><option>Saudi Arabia</option><option>UAE</option><option>USA</option><option>UK</option></select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field"><label>Postal code</label><input id="co-postal" placeholder="12345" required></div>
+            </div>
+
+            <h3>Shipping method</h3>
+            <div class="radios" id="co-ship">
+              <label class="radio"><input type="radio" name="ship" value="standard" checked> <span>Standard (2–5 days) — Free over $200 else $8</span></label>
+              <label class="radio"><input type="radio" name="ship" value="express"> <span>Express (1–2 days) — $18</span></label>
+            </div>
+
+            <h3>Payment</h3>
+            <div class="radios" id="co-pay">
+              <label class="radio"><input type="radio" name="pay" value="card" checked> <span>Credit/Debit Card</span></label>
+              <label class="radio"><input type="radio" name="pay" value="cod"> <span>Cash on delivery</span></label>
+            </div>
+            <div class="row-3" id="card-fields">
+              <div class="field"><label>Card number</label><input id="co-card" placeholder="4111 1111 1111 1111"></div>
+              <div class="field"><label>Expiry</label><input id="co-exp" placeholder="MM/YY"></div>
+              <div class="field"><label>CVV</label><input id="co-cvv" placeholder="123"></div>
+            </div>
+
+            <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="co-terms"> <small>I agree to the Terms and Privacy.</small></label>
+          </div>
+        </div>
+
+        <aside class="co-summary reveal panel">
+          <div class="panel__body">
+            <h3>Order Summary</h3>
+            <div class="items" id="co-items"></div>
+            <div class="sum">
+              <div class="line"><span>Subtotal</span><b id="co-sub">$0.00</b></div>
+              <div class="line"><span>Shipping</span><b id="co-shipcost">$0.00</b></div>
+              <div class="line"><span>Tax</span><b id="co-tax">$0.00</b></div>
+              <div class="promo"><input id="co-promo" placeholder="Promo code (e.g., SAVE10)"><button class="btn btn--glass" id="co-apply">Apply</button></div>
+              <div class="line total"><span>Total</span><b id="co-total">$0.00</b></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <a class="btn btn--ghost" href="cart.html">Back to cart</a>
+                <button class="btn btn--primary" id="co-place">Place Order</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="toast" id="co-toast" role="status">Order placed successfully! Redirecting…</div>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <svg class="logo-mark" viewBox="0 0 40 40" aria-label="ITI Shop logo"><use href="#logo-mark"/></svg>
+            <span class="brand-text">ITI Shop</span>
+          </a>
+          <p>Secure, smooth, and delightful checkout experience.</p>
+        </div>
+        <div>
+          <h4>Links</h4>
+          <ul>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#offers">Deals</a></li>
+            <li><a href="ai.html">Assistant</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Follow us</h4>
+          <div class="social">
+            <a href="#" aria-label="X">✦</a>
+            <a href="#" aria-label="Instagram">◼</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© <span id="y"></span> ITI Shop. All rights reserved.</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+

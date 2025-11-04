@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ITI Shop | Shop</title>
+    <meta name="description" content="Shop products with powerful filters, sorting, and stunning dark UI." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Page-specific styling (kept minimal, relies on styles.css variables) */
+      .breadcrumbs{color:var(--muted);font-size:14px;margin:12px 0}
+      .breadcrumbs a{color:#c8d1ff}
+      .shop-header{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:18px 0}
+      .shop-title{margin:0}
+      .shop-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+      .shop-controls .search{margin-inline-start:auto}
+      .sort{background:var(--glass);border:1px solid var(--stroke);color:var(--text);border-radius:10px;padding:8px 10px}
+      .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+      .chip{display:inline-flex;gap:8px;align-items:center;background:var(--glass);border:1px solid var(--stroke);border-radius:999px;padding:6px 10px;color:#cfd7ff;cursor:pointer}
+      .shop-layout{display:grid;grid-template-columns:280px 1fr;gap:16px}
+      .filters{position:sticky;top:68px;align-self:start;background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid var(--stroke);border-radius:16px;padding:14px}
+      .filters h4{margin:10px 0 8px}
+      .filters .group{margin-bottom:12px}
+      .filters label{display:flex;align-items:center;gap:8px;color:#cfd7ff;font-size:14px}
+      .filters input[type="number"]{width:100%;background:#0b1222;border:1px solid var(--stroke);color:var(--text);border-radius:10px;padding:8px}
+      .filters small{color:var(--muted)}
+      .p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+      .p-grid .card .thumb{position:relative}
+      .p-grid .card .thumb img.swap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+      .p-grid .card:hover .thumb img.swap{opacity:1}
+      .p-grid .stars{font-size:12px;margin-inline:6px}
+      .toolbar{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+      .pagination{display:flex;gap:8px}
+      .page-btn{background:var(--glass);border:1px solid var(--stroke);color:var(--text);border-radius:10px;padding:8px 12px}
+      @media (max-width: 1080px){ .shop-layout{grid-template-columns:1fr} .filters{position:relative} .p-grid{grid-template-columns:repeat(2,1fr)} }
+      @media (max-width: 640px){ .p-grid{grid-template-columns:1fr} }
+    </style>
+  </head>
+  <body class="shop-page">
+    <div class="bg-animated" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <!-- Logo defs (same as index) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7c3aed"/>
+          <stop offset="50%" stop-color="#22d3ee"/>
+          <stop offset="100%" stop-color="#14f195"/>
+        </linearGradient>
+      </defs>
+      <symbol id="logo-mark" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="16" fill="none" stroke="url(#logoGrad)" stroke-width="4" stroke-linecap="round" />
+        <path d="M19 9 L24 17 L21 17 L26 26 L17 16 L20 16 Z" fill="url(#logoGrad)" />
+      </symbol>
+    </svg>
+
+    <header class="nav">
+      <div class="nav__row container">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-label="ITI Shop logo"><use href="#logo-mark"/></svg>
+          <span class="brand-text">ITI Shop</span>
+        </a>
+        <nav class="nav__links">
+          <a href="index.html#home">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="index.html#categories">Categories</a>
+          <a href="index.html#offers">Deals</a>
+          <a href="ai.html">Assistant</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="admin.html">Admin</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav__actions">
+          <div class="search">
+            <input type="text" placeholder="Search products..." aria-label="Search" data-shop-search />
+            <button class="btn-icon" aria-label="Search">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <button class="btn-icon" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 20s-7-4.438-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.562-7 10-7 10Z" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <a class="btn-icon" aria-label="Cart" href="cart.html">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M6 6h15l-2 9H7L6 6Z" stroke="currentColor" stroke-width="2"/><path d="M6 6 5 3H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="20" r="1.8" fill="currentColor"/><circle cx="18" cy="20" r="1.8" fill="currentColor"/></svg>
+            <span class="badge">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav class="breadcrumbs reveal"><a href="index.html">Home</a> / <span>Shop</span></nav>
+      <div class="shop-header reveal">
+        <h1 class="shop-title">Shop Products</h1>
+        <div class="shop-controls">
+          <select id="sort" class="sort" aria-label="Sort">
+            <option value="pop">Sort: Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Rating: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chips" aria-live="polite"></div>
+
+      <section class="shop-layout">
+        <!-- Sidebar filters -->
+        <aside class="filters reveal" aria-label="Filters">
+          <div class="group">
+            <h4>Categories</h4>
+            <label><input type="checkbox" name="cat" value="phones"> Phones</label>
+            <label><input type="checkbox" name="cat" value="computers"> Computers</label>
+            <label><input type="checkbox" name="cat" value="accessories"> Accessories</label>
+            <label><input type="checkbox" name="cat" value="gaming"> Gaming</label>
+            <label><input type="checkbox" name="cat" value="smarthome"> Smart Home</label>
+          </div>
+          <div class="group">
+            <h4>Price</h4>
+            <small>Min</small>
+            <input id="f-min" type="number" placeholder="0" min="0" />
+            <small>Max</small>
+            <input id="f-max" type="number" placeholder="1000" min="0" />
+          </div>
+          <div class="group">
+            <h4>Rating</h4>
+            <label>
+              <input id="f-rating" type="range" min="0" max="5" step="0.5" value="0"/>
+            </label>
+            <small id="rating-val">0+</small>
+          </div>
+          <div class="group">
+            <h4>Deals</h4>
+            <label><input id="f-sale" type="checkbox"/> On Sale</label>
+          </div>
+          <button id="clear" class="btn btn--glass" style="width:100%">Clear all</button>
+        </aside>
+
+        <!-- Products grid -->
+        <section class="reveal">
+          <div class="p-grid" id="p-grid">
+            <!-- Product cards -->
+            <article class="card" data-category="phones" data-price="799" data-rating="4.6" data-sale="true">
+              <div class="badge badge--sale">Deal</div>
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop" alt="Flagship Phone"/>
+                <img class="swap" src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?q=80&w=800&auto=format&fit=crop" alt="Flagship Phone alt"/>
+              </div>
+              <h3>Flagship Phone Z</h3>
+              <div class="stars">★★★★★</div>
+              <div class="price"><b>$799</b> <del>$899</del></div>
+              <button class="btn btn--glass add">Add to Cart</button>
+            </article>
+
+            <article class="card" data-category="computers" data-price="1199" data-rating="4.8" data-sale="false">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=800&auto=format&fit=crop" alt="Creator Laptop"/>
+                <img class="swap" src="https://images.unsplash.com/photo-1545236613-9bdb5a6544b0?q=80&w=800&auto=format&fit=crop" alt="Creator Laptop alt"/>
+              </div>
+              <h3>Creator Laptop Pro</h3>
+              <div class="stars">★★★★★</div>
+              <div class="price"><b>$1,199</b></div>
+              <button class="btn btn--glass add">Add to Cart</button>
+            </article>
+
+            <article class="card" data-category="accessories" data-price="149" data-rating="4.2" data-sale="false">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1585386959984-a41552231656?q=80&w=800&auto=format&fit=crop" alt="Mechanical Keyboard"/>
+                <img class="swap" src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop" alt="Mechanical Keyboard alt"/>
+              </div>
+              <h3>Mechanical Keyboard</h3>
+              <div class="stars">★★★★☆</div>
+              <div class="price"><b>$149</b></div>
+              <button class="btn btn--glass add">Add to Cart</button>
+            </article>
+
+            <article class="card" data-category="gaming" data-price="499" data-rating="4.4" data-sale="true">
+              <div class="badge badge--sale">20% OFF</div>
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?q=80&w=800&auto=format&fit=crop" alt="Gaming Console"/>
+                <img class="swap" src="https://images.unsplash.com/photo-1605901309584-818e25960a8b?q=80&w=800&auto=format&fit=crop" alt="Gaming Console alt"/>
+              </div>
+              <h3>NextGen Console</h3>
+              <div class="stars">★★★★☆</div>
+              <div class="price"><b>$499</b> <del>$629</del></div>
+              <button class="btn btn--glass add">Add to Cart</button>
+            </article>
+
+            <article class="card" data-category="smarthome" data-price="89" data-rating="4.1" data-sale="false">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1526045478516-99145907023c?q=80&w=800&auto=format&fit=crop" alt="Smart Speaker"/>
+                <img class="swap" src="https://images.unsplash.com/photo-1562822089-63b0d9b7b41f?q=80&w=800&auto=format&fit=crop" alt="Smart Speaker alt"/>
+              </div>
+              <h3>Smart Speaker Mini</h3>
+              <div class="stars">★★★★☆</div>
+              <div class="price"><b>$89</b></div>
+              <button class="btn btn--glass add">Add to Cart</button>
+            </article>
+
+            <article class="card" data-category="phones" data-price="299" data-rating="3.9" data-sale="false">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1518364538800-6bae3c1f0efb?q=80&w=800&auto=format&fit=crop" alt="Budget Phone"/>
+                <img class="swap" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop" alt="Budget Phone alt"/>
+              </div>
+              <h3>Budget Phone A2</h3>
+              <div class="stars">★★★☆☆</div>
+              <div class="price"><b>$299</b></div>
+              <button class="btn btn--glass add">Add to Cart</button>
+            </article>
+
+            <article class="card" data-category="computers" data-price="899" data-rating="4.5" data-sale="true">
+              <div class="badge badge--sale">Deal</div>
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop" alt="Compact PC"/>
+                <img class="swap" src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop" alt="Compact PC alt"/>
+              </div>
+              <h3>Compact Creator PC</h3>
+              <div class="stars">★★★★☆</div>
+              <div class="price"><b>$899</b> <del>$999</del></div>
+              <button class="btn btn--glass add">Add to Cart</button>
+            </article>
+
+            <article class="card" data-category="accessories" data-price="59" data-rating="4.0" data-sale="false">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=800&auto=format&fit=crop" alt="Wireless Mouse"/>
+                <img class="swap" src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?q=80&w=800&auto=format&fit=crop" alt="Wireless Mouse alt"/>
+              </div>
+              <h3>Ergo Wireless Mouse</h3>
+              <div class="stars">★★★★☆</div>
+              <div class="price"><b>$59</b></div>
+              <button class="btn btn--glass add">Add to Cart</button>
+            </article>
+
+            <article class="card" data-category="gaming" data-price="129" data-rating="4.3" data-sale="false">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop" alt="Gaming Headset"/>
+                <img class="swap" src="https://images.unsplash.com/photo-1602080858428-57174f9431cf?q=80&w=800&auto=format&fit=crop" alt="Gaming Headset alt"/>
+              </div>
+              <h3>Surround Gaming Headset</h3>
+              <div class="stars">★★★★☆</div>
+              <div class="price"><b>$129</b></div>
+              <button class="btn btn--glass add">Add to Cart</button>
+            </article>
+
+            <article class="card" data-category="smarthome" data-price="39" data-rating="3.8" data-sale="true">
+              <div class="badge badge--sale">Deal</div>
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop" alt="Smart Plug"/>
+                <img class="swap" src="https://images.unsplash.com/photo-1515516969-d4008cc6241c?q=80&w=800&auto=format&fit=crop" alt="Smart Plug alt"/>
+              </div>
+              <h3>Wi‑Fi Smart Plug</h3>
+              <div class="stars">★★★☆☆</div>
+              <div class="price"><b>$39</b> <del>$49</del></div>
+              <button class="btn btn--glass add">Add to Cart</button>
+            </article>
+
+            <article class="card" data-category="accessories" data-price="29" data-rating="3.7" data-sale="false">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1495105791400-16f68f2e4b89?q=80&w=800&auto=format&fit=crop" alt="USB‑C Cable"/>
+                <img class="swap" src="https://images.unsplash.com/photo-1518288774672-b94e808873ff?q=80&w=800&auto=format&fit=crop" alt="USB‑C Cable alt"/>
+              </div>
+              <h3>USB‑C Fast Cable</h3>
+              <div class="stars">★★★☆☆</div>
+              <div class="price"><b>$29</b></div>
+              <button class="btn btn--glass add">Add to Cart</button>
+            </article>
+
+            <article class="card" data-category="phones" data-price="549" data-rating="4.1" data-sale="false">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1567581935884-3349723552ca?q=80&w=800&auto=format&fit=crop" alt="Compact Phone"/>
+                <img class="swap" src="https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=800&auto=format&fit=crop" alt="Compact Phone alt"/>
+              </div>
+              <h3>Compact Phone S</h3>
+              <div class="stars">★★★★☆</div>
+              <div class="price"><b>$549</b></div>
+              <button class="btn btn--glass add">Add to Cart</button>
+            </article>
+
+            <article class="card" data-category="computers" data-price="1399" data-rating="4.9" data-sale="false">
+              <div class="thumb">
+                <img src="https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?q=80&w=800&auto=format&fit=crop" alt="All‑in‑one PC"/>
+                <img class="swap" src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop" alt="All‑in‑one PC alt"/>
+              </div>
+              <h3>All‑in‑one Studio</h3>
+              <div class="stars">★★★★★</div>
+              <div class="price"><b>$1,399</b></div>
+              <button class="btn btn--glass add">Add to Cart</button>
+            </article>
+
+          </div>
+
+          <div class="toolbar">
+            <div class="results-count"><small id="results">12 products</small></div>
+            <nav class="pagination" aria-label="Pagination">
+              <button class="page-btn" disabled>Prev</button>
+              <button class="page-btn is-active">1</button>
+              <button class="page-btn" disabled>Next</button>
+            </nav>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <svg class="logo-mark" viewBox="0 0 40 40" aria-label="ITI Shop logo"><use href="#logo-mark"/></svg>
+            <span class="brand-text">ITI Shop</span>
+          </a>
+          <p>Explore our full catalog with powerful filters and gorgeous motion.</p>
+        </div>
+        <div>
+          <h4>Links</h4>
+          <ul>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#offers">Deals</a></li>
+            <li><a href="ai.html">Assistant</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Follow us</h4>
+          <div class="social">
+            <a href="#" aria-label="X">✦</a>
+            <a href="#" aria-label="Instagram">◼</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© <span id="y"></span> ITI Shop. All rights reserved.</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <script src="js/auth.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+

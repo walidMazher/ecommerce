@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ITI Shop | Admin Dashboard</title>
+  <meta name="description" content="Admin analytics dashboard with charts, KPIs and reports." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin {
+      display: grid;
+      gap: 18px;
+      margin: 16px 0
+    }
+
+    .kpis {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(4, 1fr)
+    }
+
+    .kpi {
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--glass)
+    }
+
+    .kpi .val {
+      font-size: 22px;
+      font-weight: 800
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 2fr 1fr
+    }
+
+    .grid-3 {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1.2fr 1fr 1fr
+    }
+
+    .panel {
+      border: 1px solid var(--stroke);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #0b1222cc, #0b1222a0)
+    }
+
+    .panel__body {
+      padding: 14px
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 2px 0 8px
+    }
+
+    .chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: var(--glass);
+      cursor: pointer
+    }
+
+    .chip.is-active {
+      background: linear-gradient(90deg, #7c3aed33, #22d3ee33);
+      border-color: #7c3aed
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0
+    }
+
+    th,
+    td {
+      padding: 10px;
+      border-bottom: 1px solid var(--stroke);
+      text-align: left
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      font-size: 12px;
+      background: var(--glass)
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr 1fr
+    }
+
+    .form-group.full-width {
+      grid-column: 1/-1
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: var(--text-secondary)
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 10px;
+      border: 1px solid var(--stroke);
+      border-radius: 8px;
+      background: var(--glass);
+      color: var(--text)
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #7c3aed
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer
+    }
+
+    .image-preview {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px
+    }
+
+    .image-preview img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--stroke)
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .modal__backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5)
+    }
+
+    .modal__content {
+      position: relative;
+      background: var(--bg);
+      border-radius: 16px;
+      max-width: 800px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3)
+    }
+
+    .modal__header {
+      padding: 20px;
+      border-bottom: 1px solid var(--stroke);
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .modal__body {
+      padding: 20px
+    }
+
+    .modal__footer {
+      padding: 20px;
+      border-top: 1px solid var(--stroke);
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end
+    }
+
+    .modal__close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--text-secondary)
+    }
+
+    .modal__close:hover {
+      color: var(--text)
+    }
+
+    .status-active {
+      background: #10b981;
+      color: white
+    }
+
+    .status-inactive {
+      background: #ef4444;
+      color: white
+    }
+
+    @media (max-width:1080px) {
+      .kpis {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body class="admin-page">
+  <div class="bg-animated" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- Logo defs (shared) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#7c3aed" />
+        <stop offset="50%" stop-color="#22d3ee" />
+        <stop offset="100%" stop-color="#14f195" />
+      </linearGradient>
+    </defs>
+    <symbol id="logo-mark" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="16" fill="none" stroke="url(#logoGrad)" stroke-width="4" stroke-linecap="round" />
+      <path d="M19 9 L24 17 L21 17 L26 26 L17 16 L20 16 Z" fill="url(#logoGrad)" />
+    </symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="nav__row container">
+      <a class="brand" href="index.html">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-label="ITI Shop logo">
+          <use href="#logo-mark" />
+        </svg>
+        <span class="brand-text">ITI Shop</span>
+      </a>
+      <nav class="nav__links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="admin.html">Admin</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav__actions">
+        <div class="search">
+          <input type="text" placeholder="Search products..." aria-label="Search" />
+          <button class="btn-icon" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+              <path d="M20 20L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <button class="btn-icon" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <path d="M12 20s-7-4.438-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.562-7 10-7 10Z" stroke="currentColor"
+              stroke-width="2" />
+          </svg>
+        </button>
+        <a class="btn-icon" aria-label="Cart" href="cart.html">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <path d="M6 6h15l-2 9H7L6 6Z" stroke="currentColor" stroke-width="2" />
+            <path d="M6 6 5 3H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="9" cy="20" r="1.8" fill="currentColor" />
+            <circle cx="18" cy="20" r="1.8" fill="currentColor" />
+          </svg>
+          <span class="badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs reveal"><a href="index.html">Home</a> / <span>Admin</span></nav>
+
+    <div class="admin-tabs" style="display: flex; gap: 10px; margin-bottom: 30px;">
+      <a href="admin.html" class="admin-tab active"
+        style="padding: 12px 24px; background: linear-gradient(90deg, #7c3aed22, #22d3ee22); border: 1px solid #7c3aed; border-radius: 12px; color: var(--text); text-decoration: none;">Dashboard</a>
+      <a href="admin-products.html" class="admin-tab"
+        style="padding: 12px 24px; background: var(--glass); border: 1px solid var(--stroke); border-radius: 12px; color: var(--muted); text-decoration: none;">Products</a>
+      <a href="admin-orders.html" class="admin-tab"
+        style="padding: 12px 24px; background: var(--glass); border: 1px solid var(--stroke); border-radius: 12px; color: var(--muted); text-decoration: none;">Orders</a>
+    </div>
+
+    <section class="admin">
+      <div class="toolbar reveal">
+        <span class="chip is-active" data-range="7">7d</span>
+        <span class="chip" data-range="30">30d</span>
+        <span class="chip" data-range="90">90d</span>
+        <span class="chip" data-range="365">1y</span>
+        <button class="btn btn--glass" id="export">Export CSV</button>
+      </div>
+
+      <div class="kpis reveal">
+        <div class="kpi">
+          <div class="muted">Revenue</div>
+          <div class="val" id="k-rev">$0</div><small class="muted" id="k-rev-ch">0% vs prev</small>
+        </div>
+        <div class="kpi">
+          <div class="muted">Orders</div>
+          <div class="val" id="k-ord">0</div><small class="muted" id="k-ord-ch">0% vs prev</small>
+        </div>
+        <div class="kpi">
+          <div class="muted">AOV</div>
+          <div class="val" id="k-aov">$0</div><small class="muted" id="k-aov-ch">0% vs prev</small>
+        </div>
+        <div class="kpi">
+          <div class="muted">Conversion</div>
+          <div class="val" id="k-cvr">0%</div><small class="muted" id="k-cvr-ch">0% vs prev</small>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel reveal">
+          <div class="panel__body">
+            <h3>Sales over time</h3>
+            <canvas id="ch-sales" height="100"></canvas>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <div class="panel__body">
+            <h3>Traffic sources</h3>
+            <canvas id="ch-traffic" height="100"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel reveal">
+          <div class="panel__body">
+            <h3>Top categories</h3>
+            <canvas id="ch-cats" height="100"></canvas>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <div class="panel__body">
+            <h3>Devices</h3>
+            <canvas id="ch-dev" height="100"></canvas>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <div class="panel__body">
+            <h3>Region heat</h3>
+            <canvas id="ch-reg" height="100"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <div class="panel__body">
+          <h3>Recent orders</h3>
+          <table id="adm-orders">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- إدارة المنتجات -->
+      <div class="panel reveal">
+        <div class="panel__body">
+          <div class="toolbar">
+            <h3>إدارة المنتجات</h3>
+            <button class="btn btn--primary" id="add-product-btn">إضافة منتج جديد</button>
+          </div>
+          <div id="products-management">
+            <table id="products-table">
+              <thead>
+                <tr>
+                  <th>الصورة</th>
+                  <th>الاسم</th>
+                  <th>الفئة</th>
+                  <th>السعر</th>
+                  <th>المخزون</th>
+                  <th>الحالة</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal إضافة/تعديل منتج -->
+  <div id="product-modal" class="modal" style="display: none;">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content">
+      <div class="modal__header">
+        <h3 id="modal-title">إضافة منتج جديد</h3>
+        <button class="modal__close">&times;</button>
+      </div>
+      <form id="product-form" enctype="multipart/form-data">
+        <div class="modal__body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="product-title">اسم المنتج *</label>
+              <input type="text" id="product-title" name="title" required>
+            </div>
+            <div class="form-group">
+              <label for="product-category">الفئة *</label>
+              <select id="product-category" name="category" required>
+                <option value="">اختر الفئة</option>
+                <option value="phones">هواتف</option>
+                <option value="laptops">لابتوبات</option>
+                <option value="audio">سماعات</option>
+                <option value="watches">ساعات</option>
+                <option value="accessories">إكسسوارات</option>
+                <option value="gaming">ألعاب</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="product-brand">العلامة التجارية</label>
+              <input type="text" id="product-brand" name="brand">
+            </div>
+            <div class="form-group">
+              <label for="product-price">السعر *</label>
+              <input type="number" id="product-price" name="price" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="product-original-price">السعر الأصلي</label>
+              <input type="number" id="product-original-price" name="originalPrice" step="0.01">
+            </div>
+            <div class="form-group">
+              <label for="product-stock">المخزون</label>
+              <input type="number" id="product-stock" name="stock" min="0" value="0">
+            </div>
+            <div class="form-group full-width">
+              <label for="product-description">الوصف *</label>
+              <textarea id="product-description" name="description" rows="4" required></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label for="product-images">صور المنتج</label>
+              <input type="file" id="product-images" name="images" multiple accept="image/*">
+              <div id="image-preview" class="image-preview"></div>
+            </div>
+            <div class="form-group full-width">
+              <label for="product-specifications">المواصفات (JSON)</label>
+              <textarea id="product-specifications" name="specifications" rows="3"
+                placeholder='{"الوزن": "200g", "الأبعاد": "150x75x8mm"}'></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label for="product-tags">العلامات (مفصولة بفواصل)</label>
+              <input type="text" id="product-tags" name="tags" placeholder="جديد, مميز, عروض">
+            </div>
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="product-featured" name="featured">
+                منتج مميز
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost modal__close">إلغاء</button>
+          <button type="submit" class="btn btn--primary" id="save-product">حفظ المنتج</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-label="ITI Shop logo">
+            <use href="#logo-mark" />
+          </svg>
+          <span class="brand-text">ITI Shop</span>
+        </a>
+        <p>Monitor your store performance with real-time insights.</p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <ul>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="dashboard.html">User Dashboard</a></li>
+          <li><a href="ai.html">Assistant</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Docs</a></li>
+          <li><a href="#">Contact us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <div class="social">
+          <a href="#" aria-label="X">✦</a>
+          <a href="#" aria-label="Instagram">◼</a>
+          <a href="#" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+    </div>
+    <div class="copy">© <span id="y"></span> ITI Shop. All rights reserved.</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

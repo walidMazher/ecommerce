@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ITI Shop | Product</title>
+    <meta name="description" content="Product details with stunning gallery, variants, and smooth motion." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Page-specific styles kept compact, rely on global tokens */
+      .breadcrumbs{color:var(--muted);font-size:14px;margin:12px 0}
+      .breadcrumbs a{color:#c8d1ff}
+      .pdp{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+      .media{position:sticky;top:72px;align-self:start;border:1px solid var(--stroke);border-radius:16px;background:linear-gradient(180deg,#ffffff10,#ffffff05);padding:14px}
+      .media__main{position:relative;border-radius:12px;overflow:hidden;background:#08111f}
+      .media__main img{width:100%;height:auto;display:block;transform-origin:center;transition:transform .25s ease}
+      .media__thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+      .thumb{border:1px solid var(--stroke);border-radius:10px;overflow:hidden;cursor:pointer;background:#0b1222}
+      .thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:opacity .25s,transform .25s}
+      .thumb.is-active img{opacity:1;transform:scale(1.02)}
+      .summary h1{margin:.2rem 0}
+      .rating{display:flex;align-items:center;gap:10px;color:#ffd26f}
+      .price{display:flex;align-items:baseline;gap:10px;font-size:20px}
+      .price del{color:var(--muted)}
+      .variants{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+      .v-chip{background:var(--glass);border:1px solid var(--stroke);border-radius:999px;padding:8px 12px;cursor:pointer;color:#d9e0ff}
+      .v-chip.is-active{background:linear-gradient(90deg,#7c3aed55,#22d3ee44);border-color:#7c3aed}
+      .qty{display:flex;align-items:center;gap:8px}
+      .qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--stroke);background:var(--glass);color:var(--text)}
+      .qty input{width:56px;text-align:center;border:1px solid var(--stroke);background:#0b1222;color:var(--text);border-radius:10px;padding:6px}
+      .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+      .trust .t{display:flex;gap:8px;align-items:center;background:var(--glass);border:1px solid var(--stroke);border-radius:12px;padding:10px}
+      .accordion{margin-top:16px;border:1px solid var(--stroke);border-radius:14px;overflow:hidden}
+      .acc-item+ .acc-item{border-top:1px solid var(--stroke)}
+      .acc-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(180deg,#ffffff0d,#ffffff05);cursor:pointer}
+      .acc-panel{display:none;padding:12px 14px}
+      .acc-item.is-open .acc-panel{display:block}
+      .sticky-atc{position:sticky;bottom:12px;z-index:10;display:flex;justify-content:flex-end}
+      .sticky-atc .bar{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#111827cc,#0b1222cc);backdrop-filter:blur(8px);border:1px solid var(--stroke);border-radius:999px;padding:8px 12px;box-shadow:0 10px 40px #0006}
+      .rel{margin-top:24px}
+      .rel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+      @media (max-width:1080px){ .pdp{grid-template-columns:1fr} .media{position:relative;top:auto} .rel-grid{grid-template-columns:repeat(2,1fr)} }
+      @media (max-width:640px){ .rel-grid{grid-template-columns:1fr} }
+    </style>
+  </head>
+  <body class="product-page">
+    <div class="bg-animated" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <!-- Logo defs (same as other pages) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7c3aed"/>
+          <stop offset="50%" stop-color="#22d3ee"/>
+          <stop offset="100%" stop-color="#14f195"/>
+        </linearGradient>
+      </defs>
+      <symbol id="logo-mark" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="16" fill="none" stroke="url(#logoGrad)" stroke-width="4" stroke-linecap="round" />
+        <path d="M19 9 L24 17 L21 17 L26 26 L17 16 L20 16 Z" fill="url(#logoGrad)" />
+      </symbol>
+    </svg>
+
+    <header class="nav">
+      <div class="nav__row container">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-label="ITI Shop logo"><use href="#logo-mark"/></svg>
+          <span class="brand-text">ITI Shop</span>
+        </a>
+        <nav class="nav__links">
+          <a href="index.html#home">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="index.html#categories">Categories</a>
+          <a href="index.html#offers">Deals</a>
+          <a href="ai.html">Assistant</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="admin.html">Admin</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav__actions">
+          <div class="search">
+            <input type="text" placeholder="Search products..." aria-label="Search" />
+            <button class="btn-icon" aria-label="Search">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <button class="btn-icon" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 20s-7-4.438-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.562-7 10-7 10Z" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <a class="btn-icon" aria-label="Cart" href="cart.html">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M6 6h15l-2 9H7L6 6Z" stroke="currentColor" stroke-width="2"/><path d="M6 6 5 3H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="20" r="1.8" fill="currentColor"/><circle cx="18" cy="20" r="1.8" fill="currentColor"/></svg>
+            <span class="badge">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav class="breadcrumbs reveal"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span>Product</span></nav>
+
+      <section class="pdp">
+        <!-- Gallery / Media -->
+        <div class="media reveal">
+          <div class="media__main" id="media-main">
+            <img id="main-img" src="https://images.unsplash.com/photo-1511381939415-c1b19590ba15?q=80&w=1200&auto=format&fit=crop" alt="Product image"/>
+          </div>
+          <div class="media__thumbs" id="thumbs">
+            <div class="thumb is-active"><img src="https://images.unsplash.com/photo-1511381939415-c1b19590ba15?q=80&w=600&auto=format&fit=crop" alt="thumb 1"/></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=600&auto=format&fit=crop" alt="thumb 2"/></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=600&auto=format&fit=crop" alt="thumb 3"/></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=600&auto=format&fit=crop" alt="thumb 4"/></div>
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=600&auto=format&fit=crop" alt="thumb 5"/></div>
+          </div>
+        </div>
+
+        <!-- Summary / Actions -->
+        <div class="summary reveal">
+          <h1 class="p-title">Pro Wireless Headphones</h1>
+          <div class="rating"><span>★★★★★</span><small>4.8 (1,324 reviews)</small></div>
+          <div class="price"><b id="p-price">$129</b> <del>$159</del> <span class="badge badge--sale">20% OFF</span></div>
+          <p class="muted">Immersive sound, active noise cancellation, and all‑day battery in a sleek, lightweight design.</p>
+
+          <div>
+            <small class="muted">Color</small>
+            <div class="variants" id="v-color">
+              <button class="v-chip is-active" data-value="black">Black</button>
+              <button class="v-chip" data-value="silver">Silver</button>
+              <button class="v-chip" data-value="purple">Purple</button>
+            </div>
+          </div>
+          <div>
+            <small class="muted">Size</small>
+            <div class="variants" id="v-size">
+              <button class="v-chip is-active" data-value="standard">Standard</button>
+              <button class="v-chip" data-value="xl">XL</button>
+            </div>
+          </div>
+
+          <div class="qty">
+            <button id="q-" aria-label="Decrease">−</button>
+            <input id="qty" type="number" min="1" value="1" />
+            <button id="q+" aria-label="Increase">+</button>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn btn--primary add" id="add">Add to Cart</button>
+            <button class="btn btn--ghost" id="buy">Buy Now</button>
+            <button class="btn btn--glass" id="share">Share</button>
+          </div>
+
+          <div class="trust">
+            <div class="t"><span>🚚</span><small>Free 2‑day delivery</small></div>
+            <div class="t"><span>↩️</span><small>30‑day returns</small></div>
+            <div class="t"><span>🔒</span><small>Secure checkout</small></div>
+          </div>
+
+          <div class="accordion" id="acc">
+            <div class="acc-item is-open">
+              <div class="acc-head">Description <span>＋</span></div>
+              <div class="acc-panel">
+                Premium drivers with wide soundstage, ANC with transparency mode, and 40‑hour battery life.
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-head">Specifications <span>＋</span></div>
+              <div class="acc-panel">
+                Bluetooth 5.3, USB‑C fast charging, 3.5mm jack, weight 210g, foldable design.
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-head">Reviews <span>＋</span></div>
+              <div class="acc-panel">
+                Top review: “Amazing sound and super comfortable for long sessions.”
+              </div>
+            </div>
+          </div>
+
+          <div class="sticky-atc">
+            <div class="bar">
+              <span class="muted">Pro Wireless Headphones</span>
+              <b>$129</b>
+              <a class="btn btn--primary" href="#add">Add to Cart</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rel reveal">
+        <div class="section-head">
+          <h2>Related products</h2>
+          <a class="link" href="shop.html">View all</a>
+        </div>
+        <div class="rel-grid">
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=800&auto=format&fit=crop" alt="Headphones" />
+            <h3>Studio Headphones</h3>
+            <div class="price"><b>$179</b></div>
+            <button class="btn btn--glass add">Add to Cart</button>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800&auto=format&fit=crop" alt="Smartwatch" />
+            <h3>Smartwatch X1</h3>
+            <div class="price"><b>$99</b></div>
+            <button class="btn btn--glass add">Add to Cart</button>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop" alt="Camera" />
+            <h3>Pro 4K Camera</h3>
+            <div class="price"><b>$549</b></div>
+            <button class="btn btn--glass add">Add to Cart</button>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop" alt="Desktop" />
+            <h3>Mini Desktop PC</h3>
+            <div class="price"><b>$699</b></div>
+            <button class="btn btn--glass add">Add to Cart</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <svg class="logo-mark" viewBox="0 0 40 40" aria-label="ITI Shop logo"><use href="#logo-mark"/></svg>
+            <span class="brand-text">ITI Shop</span>
+          </a>
+          <p>Premium design, premium details. Enjoy the motion.</p>
+        </div>
+        <div>
+          <h4>Links</h4>
+          <ul>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#offers">Deals</a></li>
+            <li><a href="ai.html">Assistant</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Follow us</h4>
+          <div class="social">
+            <a href="#" aria-label="X">✦</a>
+            <a href="#" aria-label="Instagram">◼</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© <span id="y"></span> ITI Shop. All rights reserved.</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+

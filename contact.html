@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ITI Shop | Contact Us</title>
+    <meta name="description" content="Get in touch with ITI Shop — sleek dark UI with a professional contact experience." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .hero-contact{padding:40px 0 12px}
+      .hero-contact h1{margin:0}
+      .lead{color:var(--muted);max-width:72ch}
+      .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+      .panel{border:1px solid var(--stroke);border-radius:16px;background:linear-gradient(180deg,#0b1222cc,#0b1222a0)}
+      .panel__body{padding:14px;display:grid;gap:12px}
+      .methods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .card{border:1px solid var(--stroke);border-radius:14px;padding:12px;background:var(--glass)}
+      .card .big{font-size:18px;font-weight:700}
+      .form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .form .field{display:grid;gap:6px}
+      .form input,.form select,.form textarea{border:1px solid var(--stroke);background:#0b1222;color:var(--text);border-radius:12px;padding:10px}
+      .form textarea{min-height:140px}
+      .map{height:260px;border:1px solid var(--stroke);border-radius:14px;background:linear-gradient(180deg,#0b1222,#0b1222), url('https://images.unsplash.com/photo-1502920917128-1aa500764cec?q=80&w=1200&auto=format&fit=crop') center/cover;border-left:3px solid #7c3aed}
+      .faq{display:grid;gap:8px}
+      .acc{border:1px solid var(--stroke);border-radius:12px;background:var(--glass)}
+      .acc h4{margin:0;padding:10px 12px;cursor:pointer}
+      .acc .p{display:none;padding:0 12px 12px}
+      .acc.is-open .p{display:block}
+      .hours{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      .brands{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center;border:1px solid var(--stroke);border-radius:14px;padding:12px;background:var(--glass);margin-top:8px}
+      .toast{position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,#0b1222,#111827);border:1px solid var(--stroke);color:#d1fae5;border-left:3px solid #10b981;padding:10px 12px;border-radius:12px;display:none;z-index:50}
+      @media (max-width:980px){ .contact-grid{grid-template-columns:1fr} .methods{grid-template-columns:1fr} .hours{grid-template-columns:1fr} }
+    </style>
+  </head>
+  <body class="contact-page">
+    <div class="bg-animated" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <!-- Logo defs (shared) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7c3aed"/>
+          <stop offset="50%" stop-color="#22d3ee"/>
+          <stop offset="100%" stop-color="#14f195"/>
+        </linearGradient>
+      </defs>
+      <symbol id="logo-mark" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="16" fill="none" stroke="url(#logoGrad)" stroke-width="4" stroke-linecap="round" />
+        <path d="M19 9 L24 17 L21 17 L26 26 L17 16 L20 16 Z" fill="url(#logoGrad)" />
+      </symbol>
+    </svg>
+
+    <header class="nav">
+      <div class="nav__row container">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-label="ITI Shop logo"><use href="#logo-mark"/></svg>
+          <span class="brand-text">ITI Shop</span>
+        </a>
+        <nav class="nav__links">
+          <a href="index.html#home">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="index.html#categories">Categories</a>
+          <a href="index.html#offers">Deals</a>
+          <a href="ai.html">Assistant</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="admin.html">Admin</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav__actions">
+          <div class="search">
+            <input type="text" placeholder="Search products..." aria-label="Search" />
+            <button class="btn-icon" aria-label="Search">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <button class="btn-icon" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 20s-7-4.438-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.562-7 10-7 10Z" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <a class="btn-icon" aria-label="Cart" href="cart.html">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M6 6h15l-2 9H7L6 6Z" stroke="currentColor" stroke-width="2"/><path d="M6 6 5 3H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="20" r="1.8" fill="currentColor"/><circle cx="18" cy="20" r="1.8" fill="currentColor"/></svg>
+            <span class="badge">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero-contact reveal">
+        <h1>Contact us</h1>
+        <p class="lead">Were here to help. Reach out about orders, returns, partnerships, or anything else. Our team usually replies within 24 hours.</p>
+      </section>
+
+      <section class="contact-grid">
+        <div class="panel reveal">
+          <div class="panel__body methods">
+            <div class="card">
+              <div class="big">Email</div>
+              <div class="muted">support@itishop.example</div>
+              <small class="muted">We aim to reply within 24h</small>
+            </div>
+            <div class="card">
+              <div class="big">Phone</div>
+              <div class="muted">(+20) 123-456-7890</div>
+              <small class="muted">Sun-Thu, 9:0017:00</small>
+            </div>
+            <div class="card">
+              <div class="big">Address</div>
+              <div class="muted">Downtown, Cairo, Egypt</div>
+              <small class="muted">Visit by appointment</small>
+            </div>
+            <div class="card">
+              <div class="big">Help Center</div>
+              <div class="muted">Guides & FAQs</div>
+              <small><a class="link" href="#faq">See answers</a></small>
+            </div>
+          </div>
+        </div>
+        <div class="panel reveal form">
+          <div class="panel__body">
+            <h3>Send us a message</h3>
+            <form id="c-form" onsubmit="return false">
+              <div class="row">
+                <div class="field">
+                  <label>Name</label>
+                  <input id="c-name" placeholder="Your full name" required />
+                </div>
+                <div class="field">
+                  <label>Email</label>
+                  <input id="c-email" type="email" placeholder="you@mail.com" required />
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label>Topic</label>
+                  <select id="c-topic">
+                    <option>Orders</option>
+                    <option>Returns</option>
+                    <option>Partnerships</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Order ID (optional)</label>
+                  <input id="c-order" placeholder="ORD-123456" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Subject</label>
+                <input id="c-sub" placeholder="Quick summary" required />
+              </div>
+              <div class="field">
+                <label>Message</label>
+                <textarea id="c-msg" placeholder="How can we help?" required></textarea>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <button class="btn btn--primary" id="c-send">Send message</button>
+                <button class="btn btn--ghost" type="reset">Clear</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel reveal">
+        <div class="panel__body">
+          <h3>Our offices</h3>
+          <div class="hours">
+            <div class="card"><b>Cairo (HQ)</b><div class="muted">Sun-Thu · 9:0017:00 EET</div></div>
+            <div class="card"><b>Berlin</b><div class="muted">Mon-Fri · 9:0017:00 CET</div></div>
+            <div class="card"><b>New York</b><div class="muted">Mon-Fri · 9:0017:00 EST</div></div>
+            <div class="card"><b>Remote</b><div class="muted">24/7 support (priority for urgent cases)</div></div>
+          </div>
+          <div class="map" role="img" aria-label="Map placeholder"></div>
+        </div>
+      </section>
+
+      <section class="panel reveal" id="faq">
+        <div class="panel__body">
+          <h3>Frequently asked questions</h3>
+          <div class="faq">
+            <div class="acc"><h4>How do I track my order?</h4><div class="p muted">Use your order ID on the AI Assistant or the Dashboard &gt; Orders.</div></div>
+            <div class="acc"><h4>Whats your return window?</h4><div class="p muted">30 days from delivery. Defective items are picked up for free.</div></div>
+            <div class="acc"><h4>Do you ship internationally?</h4><div class="p muted">Yes, to 50+ countries. Duties may apply depending on your region.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="brands reveal" aria-label="Trusted by">
+        <span class="b-logo">ASTRA</span>
+        <span class="b-logo">VERTEX</span>
+        <span class="b-logo">PULSE</span>
+        <span class="b-logo">QUANTUM</span>
+        <span class="b-logo">NOVA</span>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <svg class="logo-mark" viewBox="0 0 40 40" aria-label="ITI Shop logo"><use href="#logo-mark"/></svg>
+            <span class="brand-text">ITI Shop</span>
+          </a>
+          <p>We reply fast and with care. Lets talk.</p>
+        </div>
+        <div>
+          <h4>Links</h4>
+          <ul>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="dashboard.html">User Dashboard</a></li>
+            <li><a href="ai.html">Assistant</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Follow us</h4>
+          <div class="social">
+            <a href="#" aria-label="X">✦</a>
+            <a href="#" aria-label="Instagram">◼</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© <span id="y"></span> ITI Shop. All rights reserved.</div>
+    </footer>
+
+    <div class="toast" id="c-toast">Message sent! Well get back to you soon.</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="app.js"></script>
+    <script>
+      (function(){
+        // Accordion
+        document.querySelectorAll('.acc h4').forEach(h=>{
+          h.addEventListener('click',()=> h.parentElement.classList.toggle('is-open'));
+        });
+        // Contact form demo submit
+        const btn=document.getElementById('c-send'); const toast=document.getElementById('c-toast'); const form=document.getElementById('c-form');
+        btn?.addEventListener('click', async ()=>{
+          if(!form) return;
+          const name=document.getElementById('c-name')?.value?.trim();
+          const email=document.getElementById('c-email')?.value?.trim();
+          const topic=document.getElementById('c-topic')?.value;
+          const orderId=document.getElementById('c-order')?.value?.trim();
+          const sub=document.getElementById('c-sub')?.value?.trim();
+          const msg=document.getElementById('c-msg')?.value?.trim();
+          if(!name||!email||!sub||!msg){ alert('Please complete all required fields.'); return; }
+          let ok=false; try{
+            const res = await fetch('http://localhost:3000/api/contact',{ method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ name, email, topic, orderId, subject: sub, message: msg }) });
+            ok = res.ok;
+          }catch(_){ ok=false; }
+          toast.textContent = ok ? 'Message sent! We\u2019ll get back to you soon.' : 'Sent (offline demo). We\u2019ll get back to you.';
+          toast.style.display='block'; setTimeout(()=> toast.style.display='none', 2200);
+          form.reset();
+        });
+        // Footer year
+        const y=document.getElementById('y'); if(y) y.textContent=new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>
+

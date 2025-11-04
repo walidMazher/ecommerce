@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ITI Shop | AI Assistant</title>
+    <meta name="description" content="Smart AI shopping assistant with chat, voice, and rich product replies." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Page-specific compact styles for chat UI, relying on global theme tokens */
+      .hero-min{padding:36px 0 8px}
+      .hero-min h1{margin:0}
+      .assistant{display:grid;grid-template-columns:1fr;gap:16px;margin:10px 0 32px}
+      .chat{border:1px solid var(--stroke);border-radius:18px;background:linear-gradient(180deg,#0b1222cc,#0b1222a0);backdrop-filter:blur(8px);min-height:60vh;display:flex;flex-direction:column;overflow:hidden}
+      .chat__head{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--stroke);background:linear-gradient(180deg,#ffffff0e,#ffffff05)}
+      .orb{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#7c3aed,transparent 60%),radial-gradient(circle at 70% 70%,#22d3ee,transparent 60%),#0e1629;box-shadow:0 0 28px #7c3aed55 inset,0 0 28px #22d3ee33}
+      .chat__body{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+      .msg{display:flex}
+      .msg--user{justify-content:flex-end}
+      .bubble{max-width:min(720px,85%);padding:12px 14px;border:1px solid var(--stroke);border-radius:16px;line-height:1.45;background:var(--glass);color:var(--text)}
+      .msg--bot .bubble{background:linear-gradient(180deg,#0e172acc,#0b1222), radial-gradient(1200px 400px at 0% 0%, #7c3aed22, transparent 60%);}
+      .typing .bubble{display:inline-flex;gap:6px}
+      .dots>span{width:6px;height:6px;border-radius:50%;background:#cbd5ff;opacity:.7;animation:b 1.2s infinite}
+      .dots>span:nth-child(2){animation-delay:.2s}
+      .dots>span:nth-child(3){animation-delay:.4s}
+      @keyframes b{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+
+      .sugs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-bottom:1px solid var(--stroke);background:linear-gradient(180deg,#ffffff08,#ffffff03)}
+      .chip{background:var(--glass);border:1px solid var(--stroke);border-radius:999px;padding:8px 12px;cursor:pointer}
+
+      .chat__input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--stroke);background:linear-gradient(180deg,#0b1222cc,#0b1222)}
+      .chat__input input{flex:1;border:1px solid var(--stroke);background:#0b1222;color:var(--text);border-radius:12px;padding:10px 12px}
+      .chat__input .btn{border-radius:12px}
+
+      .rich{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:10px;margin-top:8px}
+      .rich .card{cursor:pointer}
+      @media (max-width:720px){ .rich{grid-template-columns:1fr 1fr} }
+      @media (max-width:520px){ .rich{grid-template-columns:1fr} }
+    </style>
+  </head>
+  <body class="assistant-page">
+    <div class="bg-animated" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <!-- Logo defs (shared) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7c3aed"/>
+          <stop offset="50%" stop-color="#22d3ee"/>
+          <stop offset="100%" stop-color="#14f195"/>
+        </linearGradient>
+      </defs>
+      <symbol id="logo-mark" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="16" fill="none" stroke="url(#logoGrad)" stroke-width="4" stroke-linecap="round" />
+        <path d="M19 9 L24 17 L21 17 L26 26 L17 16 L20 16 Z" fill="url(#logoGrad)" />
+      </symbol>
+    </svg>
+
+    <header class="nav">
+      <div class="nav__row container">
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-label="ITI Shop logo"><use href="#logo-mark"/></svg>
+          <span class="brand-text">ITI Shop</span>
+        </a>
+        <nav class="nav__links">
+          <a href="index.html#home">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="index.html#categories">Categories</a>
+          <a href="index.html#offers">Deals</a>
+          <a href="ai.html">Assistant</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="admin.html">Admin</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav__actions">
+          <div class="search">
+            <input type="text" placeholder="Search products..." aria-label="Search" />
+            <button class="btn-icon" aria-label="Search">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <button class="btn-icon" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 20s-7-4.438-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.562-7 10-7 10Z" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <a class="btn-icon" aria-label="Cart" href="cart.html">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M6 6h15l-2 9H7L6 6Z" stroke="currentColor" stroke-width="2"/><path d="M6 6 5 3H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="20" r="1.8" fill="currentColor"/><circle cx="18" cy="20" r="1.8" fill="currentColor"/></svg>
+            <span class="badge">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero-min reveal">
+        <h1>AI Shopping Assistant</h1>
+        <p class="muted">Ask about products, find the best deals, compare items, or track orders — with motion-smooth UI.</p>
+      </section>
+
+      <section class="assistant">
+        <div class="chat reveal">
+          <div class="chat__head">
+            <div class="orb" aria-hidden="true"></div>
+            <b>Assistant</b>
+            <small class="muted">Online</small>
+          </div>
+          <div class="sugs" id="sugs">
+            <button class="chip" data-q="Show me today’s best deals">🔥 Today’s best deals</button>
+            <button class="chip" data-q="Recommend a phone under $500">📱 Phones under $500</button>
+            <button class="chip" data-q="Compare Flagship Phone Z vs Smartwatch X1">⚖ Compare two items</button>
+            <button class="chip" data-q="Track order #1234">📦 Track order</button>
+          </div>
+          <div class="chat__body" id="chat" aria-live="polite">
+            <div class="msg msg--bot">
+              <div class="bubble">Hi, I’m your AI shopping assistant. I can help you search, compare, and find great offers. What are you looking for?</div>
+            </div>
+          </div>
+          <form class="chat__input" id="chat-form">
+            <input id="chat-input" type="text" placeholder="Type a message… (e.g., Recommend wireless headphones)" autocomplete="off" />
+            <button type="button" class="btn btn--glass" id="mic" title="Voice input">🎤</button>
+            <button type="submit" class="btn btn--primary" id="send">Send</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <svg class="logo-mark" viewBox="0 0 40 40" aria-label="ITI Shop logo"><use href="#logo-mark"/></svg>
+            <span class="brand-text">ITI Shop</span>
+          </a>
+          <p>Ask and explore. Your smart companion for delightful shopping.</p>
+        </div>
+        <div>
+          <h4>Links</h4>
+          <ul>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+            <li><a href="index.html#offers">Deals</a></li>
+            <li><a href="ai.html">Assistant</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Follow us</h4>
+          <div class="social">
+            <a href="#" aria-label="X">✦</a>
+            <a href="#" aria-label="Instagram">◼</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+      </div>
+      <div class="copy">© <span id="y"></span> ITI Shop. All rights reserved.</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+
